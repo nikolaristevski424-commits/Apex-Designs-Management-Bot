@@ -1,0 +1,24 @@
+{
+  "bot": {
+    "name": "Apex Designs Management",
+    "prefix": "/",
+    "version": "3.0.0"
+  },
+  "branding": {
+    "color": "#d81c2a",
+    "colorHex": 14295082,
+    "footerText": "Apex Designs • Stand Above The Rest.",
+    "watermarkImage": "watermark.png"
+  },
+  "economy": {
+    "currencyName": "Credits",
+    "currencyEmoji": "💎",
+    "startingBalance": 0,
+    "databasePath": "./data/economy.db"
+  },
+  "logging": {
+    "enabled": true,
+    "logLevels": ["info", "warn", "error", "debug"],
+    "databasePath": "./data/logs.db"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "categories": {
+    "support": "",
+    "orders": "",
+    "partnership": "",
+    "archive": "",
+    "closed": ""
+  },
+  "channels": {
+    "ticketLogs": "",
+    "transcripts": "",
+    "paymentRequests": "",
+    "paymentLogs": "",
+    "orderLogs": "",
+    "staffLogs": "",
+    "welcomeChannel": "",
+    "rulesChannel": "",
+    "applicationsChannel": ""
+  },
+  "tickets": {
+    "maxOpenTickets": 5,
+    "autoCloseAfterDays": 7,
+    "namingFormat": "ticket-{number}",
+    "defaultMessage": "Welcome to your ticket! A staff member will assist you shortly.",
+    "closeMessage": "This ticket has been closed. If you need further assistance, please create a new ticket."
+  }
+}

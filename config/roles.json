@@ -1,0 +1,40 @@
+{
+  "roles": {
+    "executive": "",
+    "management": "",
+    "leadDesigner": "",
+    "designer": "",
+    "discordDeveloper": "",
+    "botDeveloper": "",
+    "supportTeam": "",
+    "partnershipTeam": "",
+    "graphicsTeam": "",
+    "photographyTeam": "",
+    "uniformTeam": "",
+    "liveryTeam": "",
+    "elsTeam": "",
+    "customer": ""
+  },
+  "permissions": {
+    "executive": ["*"],
+    "management": [
+      "ticket.manage",
+      "ticket.delete",
+      "economy.adjust",
+      "logs.view",
+      "config.view"
+    ],
+    "leadDesigner": ["ticket.claim", "ticket.complete", "payment.request"],
+    "designer": ["ticket.claim", "payment.request"],
+    "discordDeveloper": ["ticket.claim", "ticket.complete"],
+    "botDeveloper": ["ticket.claim", "ticket.complete"],
+    "supportTeam": ["ticket.claim", "ticket.manage"],
+    "partnershipTeam": ["ticket.claim"],
+    "graphicsTeam": ["ticket.claim", "ticket.complete"],
+    "photographyTeam": ["ticket.claim", "ticket.complete"],
+    "uniformTeam": ["ticket.claim", "ticket.complete"],
+    "liveryTeam": ["ticket.claim", "ticket.complete"],
+    "elsTeam": ["ticket.claim", "ticket.complete"],
+    "customer": ["ticket.create", "payment.view"]
+  }
+}

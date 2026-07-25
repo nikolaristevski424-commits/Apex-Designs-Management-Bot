@@ -1,0 +1,81 @@
+{
+  "orderTypes": {
+    "discord_bot": {
+      "name": "Discord Bot Development",
+      "emoji": "🤖",
+      "department": "botDeveloper",
+      "description": "Custom Discord bot development"
+    },
+    "discord_server": {
+      "name": "Discord Server Setup",
+      "emoji": "🖥️",
+      "department": "discordDeveloper",
+      "description": "Complete Discord server setup and configuration"
+    },
+    "discord_services": {
+      "name": "Discord Services",
+      "emoji": "⚙️",
+      "department": "discordDeveloper",
+      "description": "General Discord services"
+    },
+    "roblox_els": {
+      "name": "Roblox ELS",
+      "emoji": "🚨",
+      "department": "elsTeam",
+      "description": "Emergency Light System development"
+    },
+    "roblox_livery": {
+      "name": "Roblox Liveries",
+      "emoji": "🎨",
+      "department": "liveryTeam",
+      "description": "Vehicle livery designs"
+    },
+    "roblox_uniform": {
+      "name": "Roblox Uniforms",
+      "emoji": "👔",
+      "department": "uniformTeam",
+      "description": "Character uniform designs"
+    },
+    "roblox_photography": {
+      "name": "Roblox Photography",
+      "emoji": "📸",
+      "department": "photographyTeam",
+      "description": "Professional in-game photography"
+    },
+    "graphic_design": {
+      "name": "Graphic Design",
+      "emoji": "🎨",
+      "department": "graphicsTeam",
+      "description": "Custom graphic design services"
+    },
+    "custom_request": {
+      "name": "Custom Request",
+      "emoji": "✨",
+      "department": "management",
+      "description": "Custom service request"
+    }
+  },
+  "supportTypes": {
+    "general": {
+      "name": "General Support",
+      "emoji": "❓",
+      "description": "Questions, general help, staff assistance"
+    },
+    "report": {
+      "name": "Report",
+      "emoji": "🚩",
+      "description": "Report an issue or user"
+    },
+    "appeal": {
+      "name": "Appeal",
+      "emoji": "📋",
+      "description": "Appeal a decision"
+    },
+    "partnership": {
+      "name": "Partnership",
+      "emoji": "🤝",
+      "department": "partnershipTeam",
+      "description": "Business partnerships, sponsorships, collaborations"
+    }
+  }
+}

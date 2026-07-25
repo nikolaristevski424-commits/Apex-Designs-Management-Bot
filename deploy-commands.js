@@ -22,13 +22,18 @@ if (!process.env.DISCORD_TOKEN || !process.env.CLIENT_ID) { console.error('❌ M
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 (async () => {
   try {
-    console.log(`Deploying ${commands.length} commands…`);
+    console.log(`\n🚀 Deploying ${commands.length} commands…\n`);
     if (process.env.GUILD_ID) {
+      console.log(`Guild ID found: ${process.env.GUILD_ID}`);
       await rest.put(Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID), { body: commands });
-      console.log(`✅ ${commands.length} commands registered to guild ${process.env.GUILD_ID} (instant).`);
+      console.log(`\n✅ SUCCESS! ${commands.length} commands registered to your test server (instant).\n`);
     } else {
       await rest.put(Routes.applicationCommands(process.env.CLIENT_ID), { body: commands });
-      console.log(`✅ ${commands.length} global commands registered (up to 1 hour to appear).`);
+      console.log(`\n✅ SUCCESS! ${commands.length} global commands registered (up to 1 hour to appear).\n`);
     }
-  } catch (e) { console.error('❌ Deploy failed:', e); }
+  } catch (e) { 
+    console.error('❌ Deploy failed:', e.message); 
+    console.error('Details:', e);
+    process.exit(1);
+  }
 })();
