@@ -1,5 +1,5 @@
 const {getSlice,setSlice}=require('./storage');
-const DEFAULTS={'Logo Design':25,'Banner Design':15,'Discord Icon/PFP':10,'Server Branding Pack':60,'Thumbnail':12,'Overlay/Stream Pack':35,'Full Branding Suite':100};
+const DEFAULTS={'Logo Design':150,'Banner Design':50-70,'Discord Icon/PFP':100,'Server Branding Pack':350,'Emoji Pack':75,'Full Branding Suite':400};
 const ADDONS={rush:{label:'Rush Order (24-48hr)',type:'percent',value:.3},revisions:{label:'Extra Revision Pack (+3)',type:'flat',value:10},source:{label:'Source Files (PSD/AI)',type:'flat',value:5},commercial:{label:'Commercial Use License',type:'flat',value:15}};
 function getPrices(gId){return getSlice('prices',gId,DEFAULTS);}
 function calculateQuote(prices,service,addons=[]){
