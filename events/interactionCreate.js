@@ -245,6 +245,79 @@ async function handleButton(i) {
 // ── select menus ──────────────────────────────────────────────────────────────
 async function handleSelect(i) {
   const id = i.customId;
+  
+  // ── ticket creation (v3.0) ────────────────────────────────────────────────
+  if (id.startsWith('order_type_select_')) {
+    try {
+      const ticketManager = require('../utils/ticketManager');
+      const embedManager = require('../utils/embedManager');
+      const typeKey = i.values[0];
+      
+      await i.deferReply({ ephemeral: true });
+      const { ticketId, channel, typeData } = await ticketManager.createTicket(i.guild, i.user, 'order', typeKey);
+      
+      await i.editReply({
+        embeds: [embedManager.success(`Order ticket created: ${channel}`)],
+      });
+      
+      // Post initial message in ticket channel
+      const { ButtonBuilder, ActionRowBuilder, ButtonStyle } = require('discord.js');
+      const btns = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId(`claim_${ticketId}`).setLabel('Claim').setStyle(ButtonStyle.Success).setEmoji('🎯'),
+        new ButtonBuilder().setCustomId(`close_${ticketId}`).setLabel('Close').setStyle(ButtonStyle.Danger).setEmoji('🔒'),
+      );
+      await channel.send({
+        embeds: [embedManager.createEmbed(
+          `${typeData.emoji} ${typeData.name}`,
+          `${i.user} has created an order ticket.`,
+          [],
+          0xd81c2a
+        )],
+        components: [btns],
+      });
+      return;
+    } catch (error) {
+      console.error('Error creating order ticket:', error);
+      return i.reply({ embeds: [require('../utils/embeds').errorEmbed(`Failed to create ticket: ${error.message}`)], ephemeral: true });
+    }
+  }
+  
+  if (id.startsWith('support_type_select_')) {
+    try {
+      const ticketManager = require('../utils/ticketManager');
+      const embedManager = require('../utils/embedManager');
+      const typeKey = i.values[0];
+      
+      await i.deferReply({ ephemeral: true });
+      const { ticketId, channel, typeData } = await ticketManager.createTicket(i.guild, i.user, 'support', typeKey);
+      
+      await i.editReply({
+        embeds: [embedManager.success(`Support ticket created: ${channel}`)],
+      });
+      
+      // Post initial message in ticket channel
+      const { ButtonBuilder, ActionRowBuilder, ButtonStyle } = require('discord.js');
+      const btns = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId(`claim_${ticketId}`).setLabel('Claim').setStyle(ButtonStyle.Success).setEmoji('🎯'),
+        new ButtonBuilder().setCustomId(`close_${ticketId}`).setLabel('Close').setStyle(ButtonStyle.Danger).setEmoji('🔒'),
+      );
+      await channel.send({
+        embeds: [embedManager.createEmbed(
+          `${typeData.emoji} ${typeData.name}`,
+          `${i.user} needs support.`,
+          [],
+          0xd81c2a
+        )],
+        components: [btns],
+      });
+      return;
+    } catch (error) {
+      console.error('Error creating support ticket:', error);
+      return i.reply({ embeds: [require('../utils/embeds').errorEmbed(`Failed to create ticket: ${error.message}`)], ephemeral: true });
+    }
+  }
+  
+  // ── legacy select handlers ────────────────────────────────────────────────
   if (id === 'quote_service') {
     const s = qs.get(i.message.id); s.service = i.values[0]; qs.set(i.message.id, s);
     return i.deferUpdate();

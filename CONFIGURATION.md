@@ -14,7 +14,7 @@ The bot is now fully configurable through JSON files with **zero hardcoding**. A
 {
   "bot": { "name", "prefix", "version" },
   "branding": { "color", "colorHex", "footerText", "watermarkImage" },
-  "economy": { "currencyName", "currencyEmoji", "startingBalance" },
+  "economy": { "Dollars", "$", "0" },
   "logging": { "enabled", "logLevels", "databasePath" }
 }
 ```
@@ -27,21 +27,21 @@ Replace empty strings with actual Discord channel/category IDs.
 ```json
 {
   "categories": {
-    "support": "CHANNEL_ID",
-    "orders": "CHANNEL_ID",
-    "partnership": "CHANNEL_ID",
-    "archive": "CHANNEL_ID",
-    "closed": "CHANNEL_ID"
+    "support": "1529870066848632999",
+    "orders": "1529870066848632998",
+    "partnership": "1529870066848633000",
+    "archive": "1530680747873145004",
+    "closed": "1530680896653492396"
   },
   "channels": {
-    "ticketLogs": "CHANNEL_ID",
-    "transcripts": "CHANNEL_ID",
-    "paymentRequests": "CHANNEL_ID",
-    "paymentLogs": "CHANNEL_ID",
-    "orderLogs": "CHANNEL_ID",
-    "staffLogs": "CHANNEL_ID",
-    "welcomeChannel": "CHANNEL_ID",
-    "rulesChannel": "CHANNEL_ID"
+    "ticketLogs": "1530682846988210357",
+    "transcripts": "1529870067414864161",
+    "paymentRequests": "1530683787560751288",
+    "paymentLogs": "1530683984231796736",
+    "orderLogs": "1529870067221659795",
+    "staffLogs": "1529870067024658553",
+    "welcomeChannel": "1529870066038866123",
+    "rulesChannel": "1529870066038866128"
   }
 }
 ```
@@ -52,11 +52,11 @@ Replace empty strings with actual Discord channel/category IDs.
 ```json
 {
   "roles": {
-    "executive": "ROLE_ID",
-    "management": "ROLE_ID",
-    "leadDesigner": "ROLE_ID",
-    "designer": "ROLE_ID",
-    "botDeveloper": "ROLE_ID",
+    "executive": "1529870065577627850,1529870065577627851",
+    "management": "1529870065565175886,1529870065565175882",
+    "leadDesigner": "1529870065565175883,1529870065539879067",
+    "designer": "1529870065539879068",
+    "botDeveloper": "1529870065565175881",
     ...
   },
   "permissions": {

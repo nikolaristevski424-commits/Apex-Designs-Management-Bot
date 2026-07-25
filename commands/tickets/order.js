@@ -1,52 +1,54 @@
-const { SlashCommandBuilder, ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder, PermissionFlagsBits, ChannelType, ButtonBuilder, ButtonStyle } = require('discord.js');
-const { getConfig, nextTicket } = require('../../utils/guildConfig');
-const { getSlice, setSlice } = require('../../utils/storage');
-const { brandedEmbed, errorEmbed } = require('../../utils/embeds');
+// commands/tickets/order.js - Create an order ticket (v3.0)
+const { SlashCommandBuilder, StringSelectMenuBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const ticketManager = require('../../utils/ticketManager');
+const configManager = require('../../utils/configManager');
+const embedManager = require('../../utils/embedManager');
 
-async function createOrderTicket(interaction, { service, details, budget, deadline }) {
-  const config = getConfig(interaction.guild.id);
-  const num = nextTicket(interaction.guild.id);
-  const chName = `order-${String(num).padStart(4,'0')}-${interaction.user.username}`.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,90);
-  const ow = [
-    { id: interaction.guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
-    { id: interaction.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles] },
-    { id: interaction.client.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ReadMessageHistory] },
-  ];
-  if (config.staffRoleId) ow.push({ id: config.staffRoleId, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] });
-  let channel;
-  try {
-    channel = await interaction.guild.channels.create({ name: chName, type: ChannelType.GuildText, parent: config.ticketCategoryId, topic: `Order #${num} | ${interaction.user.tag} | Open`, permissionOverwrites: ow });
-  } catch (e) {
-    console.error('create channel failed:', e);
-    return interaction.reply({ embeds: [errorEmbed('Could not create ticket channel. Check my Manage Channels permission.')], ephemeral: true });
-  }
-  const orders = getSlice('orders', interaction.guild.id, {});
-  orders[channel.id] = { ticketNumber: num, customerId: interaction.user.id, service, details, budget, deadline, status: 'open', priority: 'normal', claimedBy: null, createdAt: new Date().toISOString() };
-  setSlice('orders', interaction.guild.id, orders);
-  const { embed, files } = brandedEmbed({ bannerKey: 'ticket', title: `Order #${String(num).padStart(4,'0')}`, description: `Thanks for ordering with **Apex Designs**, ${interaction.user}! A designer will be with you shortly.`, fields: [{ name: 'Service', value: service, inline: true }, { name: 'Budget', value: budget, inline: true }, { name: 'Deadline', value: deadline, inline: true }, { name: 'Details', value: details.slice(0,1000) }] });
-  const btns = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId(`ticket_claim_${channel.id}`).setLabel('Claim Order').setStyle(ButtonStyle.Success).setEmoji('🎯'),
-    new ButtonBuilder().setCustomId(`ticket_close_${channel.id}`).setLabel('Close Ticket').setStyle(ButtonStyle.Danger).setEmoji('🔒'),
-  );
-  await channel.send({ content: config.staffRoleId ? `<@&${config.staffRoleId}> new order from ${interaction.user}` : `${interaction.user}`, embeds: [embed], files, components: [btns] });
-  await interaction.reply({ embeds: [brandedEmbed({ description: `✅ Ticket created: ${channel}` }).embed], ephemeral: true });
-  if (config.logChannelId) {
-    const lc = interaction.guild.channels.cache.get(config.logChannelId);
-    if (lc) lc.send({ embeds: [brandedEmbed({ title: `📋 New Order #${num}`, description: `${interaction.user.tag} opened ${channel}`, fields: [{ name: 'Service', value: service, inline: true }, { name: 'Budget', value: budget, inline: true }] }).embed] }).catch(() => {});
-  }
-  return channel;
-}
+module.exports = {
+  data: new SlashCommandBuilder()
+    .setName('order')
+    .setDescription('Create a new order ticket for Apex Designs services'),
 
-function modalFields(noService) {
-  const fields = [];
-  if (!noService) fields.push(new TextInputBuilder().setCustomId('order_service').setLabel('What do you need designed?').setPlaceholder('e.g. Logo, Banner, Branding Suite').setStyle(TextInputStyle.Short).setRequired(true));
-  fields.push(
-    new TextInputBuilder().setCustomId('order_details').setLabel('Describe your vision / requirements').setPlaceholder('Colors, style, references, text, etc.').setStyle(TextInputStyle.Paragraph).setRequired(true),
-    new TextInputBuilder().setCustomId('order_budget').setLabel('Your budget').setPlaceholder('e.g. $25').setStyle(TextInputStyle.Short).setRequired(true),
-    new TextInputBuilder().setCustomId('order_deadline').setLabel('Deadline / timeframe').setPlaceholder('e.g. No rush / 3 days / ASAP').setStyle(TextInputStyle.Short).setRequired(false),
-  );
-  return fields;
-}
+  async execute(interaction) {
+    try {
+      const ticketTypes = configManager.get('ticketTypes.orders');
+
+      if (!ticketTypes || Object.keys(ticketTypes).length === 0) {
+        return interaction.reply({
+          embeds: [embedManager.error('No order types configured')],
+          ephemeral: true,
+        });
+      }
+
+      // Build select menu options from config
+      const options = Object.entries(ticketTypes).map(([key, type]) => ({
+        label: type.name,
+        description: type.description,
+        value: key,
+        emoji: type.emoji,
+      }));
+
+      const selectMenu = new StringSelectMenuBuilder()
+        .setCustomId(`order_type_select_${interaction.user.id}`)
+        .setPlaceholder('Select order type...')
+        .addOptions(options);
+
+      const row = new ActionRowBuilder().addComponents(selectMenu);
+
+      await interaction.reply({
+        content: 'Select the type of order you want to create:',
+        components: [row],
+        ephemeral: true,
+      });
+    } catch (error) {
+      console.error('Error in /order command:', error);
+      await interaction.reply({
+        embeds: [embedManager.error(`Failed to create order: ${error.message}`)],
+        ephemeral: true,
+      });
+    }
+  },
+};
 
 module.exports = {
   category: 'tickets', createOrderTicket,
