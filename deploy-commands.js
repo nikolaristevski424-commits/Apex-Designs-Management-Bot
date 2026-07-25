@@ -5,18 +5,16 @@ const path = require('path');
 const { REST, Routes } = require('discord.js');
 
 const commands = [];
-const cmdDir = path.join(__dirname, 'commands');
-if (fs.existsSync(cmdDir)) {
-  for (const folder of fs.readdirSync(cmdDir)) {
-    const folderPath = path.join(cmdDir, folder);
-    if (!fs.statSync(folderPath).isDirectory()) continue;
-    for (const file of fs.readdirSync(folderPath).filter(f => f.endsWith('.js'))) {
-      const cmd = require(path.join(folderPath, file));
-      if (cmd?.data) commands.push(cmd.data.toJSON());
+try {
+  const cmdRegistry = require('./commands');
+  for (const [name, cmd] of Object.entries(cmdRegistry)) {
+    if (cmd?.data) {
+      commands.push(cmd.data.toJSON());
     }
   }
-} else {
-  console.warn('⚠️  Commands directory not found.');
+  console.log(`✅ Loaded ${commands.length} commands for deployment.`);
+} catch (e) {
+  console.error('❌ Failed to load commands:', e.message);
 }
 
 if (!process.env.DISCORD_TOKEN || !process.env.CLIENT_ID) { console.error('❌ Missing DISCORD_TOKEN or CLIENT_ID'); process.exit(1); }
