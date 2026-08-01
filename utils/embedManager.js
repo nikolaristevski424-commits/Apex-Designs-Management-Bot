@@ -2,13 +2,21 @@ const { EmbedBuilder } = require('discord.js');
 const config = require('./configManager');
 
 class EmbedManager {
-  createEmbed(title, description, fields = [], color = null) {
-    const brandColor = color || config.get('branding.colorHex');
+  getFooterText = () => {
+    return config.get('branding.footerText') || 'Apex Designs • Stand Above The Rest.';
+  };
+
+  getBrandColor = (color = null) => {
+    return color || config.get('branding.colorHex') || 0xd81c2a;
+  };
+
+  createEmbed = (title, description, fields = [], color = null) => {
+    const brandColor = this.getBrandColor(color);
     const embed = new EmbedBuilder()
       .setColor(brandColor)
       .setTitle(title)
       .setDescription(description)
-      .setFooter({ text: config.get('branding.footerText') })
+      .setFooter({ text: this.getFooterText() })
       .setTimestamp();
 
     if (fields.length > 0) {
@@ -18,31 +26,31 @@ class EmbedManager {
     return embed;
   }
 
-  error(message) {
+  error = (message) => {
     return new EmbedBuilder()
       .setColor(0x8a0f1a)
       .setTitle('❌ Error')
       .setDescription(message)
-      .setFooter({ text: config.get('branding.footerText') });
-  }
+      .setFooter({ text: this.getFooterText() });
+  };
 
-  success(message) {
+  success = (message) => {
     return new EmbedBuilder()
       .setColor(0x28a745)
       .setTitle('✅ Success')
       .setDescription(message)
-      .setFooter({ text: config.get('branding.footerText') });
-  }
+      .setFooter({ text: this.getFooterText() });
+  };
 
-  warning(title, description) {
+  warning = (title, description) => {
     return new EmbedBuilder()
       .setColor(0xffc107)
       .setTitle(`⚠️ ${title}`)
       .setDescription(description)
-      .setFooter({ text: config.get('branding.footerText') });
-  }
+      .setFooter({ text: this.getFooterText() });
+  };
 
-  ticket(ticketNumber, type, user, status = 'Open') {
+  ticket = (ticketNumber, type, user, status = 'Open') => {
     return this.createEmbed(
       `🎫 Ticket #${ticketNumber}`,
       `**Type:** ${type}\n**User:** ${user}\n**Status:** ${status}`,
@@ -51,9 +59,9 @@ class EmbedManager {
         { name: 'Status', value: status, inline: true }
       ]
     );
-  }
+  };
 
-  balance(user, balance, earned, spent) {
+  balance = (user, balance, earned, spent) => {
     return this.createEmbed(
       `💎 Balance for ${user.username}`,
       `Current Balance: **${balance}** ${config.get('economy.currencyEmoji')}`,
@@ -62,7 +70,7 @@ class EmbedManager {
         { name: 'Spent', value: `${spent} ${config.get('economy.currencyEmoji')}`, inline: true }
       ]
     );
-  }
+  };
 }
 
 module.exports = new EmbedManager();
