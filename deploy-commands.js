@@ -6,8 +6,9 @@ const { REST, Routes } = require('discord.js');
 
 const commands = [];
 try {
-  const cmdRegistry = require('./commands');
-  for (const [name, cmd] of Object.entries(cmdRegistry)) {
+  const loadCommands = require('./utils/commandLoader');
+  const cmdRegistry = loadCommands();
+  for (const cmd of Object.values(cmdRegistry)) {
     if (cmd?.data) {
       commands.push(cmd.data.toJSON());
     }

@@ -1,21 +1,21 @@
 {
   "categories": {
-    "support": "1529870066848632999",
-    "orders": "1529870066848632998",
-    "partnership": "1529870066848633000",
-    "archive": "1530680747873145004",
-    "closed": "1530680896653492396"
+    "support": "",
+    "orders": "",
+    "partnership": "",
+    "archive": "",
+    "closed": ""
   },
   "channels": {
-    "ticketLogs": "1530682846988210357",
-    "transcripts": "1529870067414864161",
-    "paymentRequests": "1530683787560751288",
-    "paymentLogs": "1530683984231796736",
-    "orderLogs": "1530684142345678901",
-    "staffLogs": "1530684299876543210",
-    "welcomeChannel": "1530684456789012345",
-    "rulesChannel": "1530684613456789012",
-    "applicationsChannel": "1530684770123456789"
+    "ticketLogs": "",
+    "transcripts": "",
+    "paymentRequests": "",
+    "paymentLogs": "",
+    "orderLogs": "",
+    "staffLogs": "",
+    "welcomeChannel": "",
+    "rulesChannel": "",
+    "applicationsChannel": ""
   },
   "tickets": {
     "maxOpenTickets": 5,

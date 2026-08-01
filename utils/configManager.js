@@ -30,6 +30,11 @@ class ConfigManager {
   get(key) {
     const [section, ...rest] = key.split('.');
     let value = this.configs[section];
+
+    if (value === undefined && this.configs.settings) {
+      value = this.configs.settings[section];
+    }
+
     for (const part of rest) {
       value = value?.[part];
     }

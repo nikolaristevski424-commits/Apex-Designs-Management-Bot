@@ -8,17 +8,39 @@
     "color": "#d81c2a",
     "colorHex": 14295082,
     "footerText": "Apex Designs • Stand Above The Rest.",
-    "watermarkImage": "watermark.png"
+    "watermarkImage": "watermark.png",
+    "watermarkEnabled": true,
+    "showWatermarkOnEmbeds": true
   },
   "economy": {
     "currencyName": "Credits",
     "currencyEmoji": "💎",
     "startingBalance": 0,
-    "databasePath": "./data/economy.db"
+    "databasePath": "./data/economy.db",
+    "enabled": true,
+    "paymentTaxPercent": 30,
+    "designerCutPercent": 95
   },
   "logging": {
     "enabled": true,
     "logLevels": ["info", "warn", "error", "debug"],
-    "databasePath": "./data/logs.db"
+    "databasePath": "./data/logs.db",
+    "channels": {
+      "paymentLogs": true,
+      "orderLogs": true,
+      "staffLogs": true,
+      "infractions": true
+    }
+  },
+  "features": {
+    "pricing": true,
+    "payments": true,
+    "portfolio": true,
+    "economy": true,
+    "watermark": true,
+    "dashboard": true,
+    "infractions": true,
+    "memberJoin": true,
+    "orderLogging": true
   }
 }

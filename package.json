@@ -1,20 +1,34 @@
 {
   "name": "apex-designs-bot",
   "version": "3.0.0",
-  "description": "Advanced order management bot for Apex Designs — Tickets, Economy, Embeds, Logging, and Configuration.",
-  "main": "index.js",
+  "description": "Advanced order & ticket management bot for Apex Designs — TypeScript + MongoDB scaffold.",
+  "main": "dist/index.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc -p tsconfig.json",
     "deploy": "node deploy-commands.js",
-    "dev": "nodemon index.js"
+    "lint": "eslint ./src --ext .ts",
+    "format": "prettier --write './**/*.{ts,js,json,md}'"
   },
   "author": "Apex Designs",
   "license": "ISC",
   "dependencies": {
     "discord.js": "^14.26.4",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "mongoose": "^7.5.0",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
-    "nodemon": "^3.0.1"
+    "nodemon": "^3.0.1",
+    "typescript": "^5.5.0",
+    "ts-node": "^10.9.1",
+    "ts-node-dev": "^2.0.0",
+    "@types/node": "^20.5.1",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "prettier": "^3.9.0",
+    "eslint-config-prettier": "^9.0.1"
   }
 }

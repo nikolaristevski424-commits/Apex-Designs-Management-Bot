@@ -1,19 +1,19 @@
 {
   "roles": {
-    "executive": "1529870065577627850,1529870065577627851",
-    "management": "1529870065565175886,1529870065565175882",
-    "leadDesigner": "1529870065565175883",
-    "designer": "1529870065565175884",
-    "discordDeveloper": "1529870065565175885",
-    "botDeveloper": "1529870065565175887",
-    "supportTeam": "1529870065565175888",
+    "executive": "",
+    "management": "",
+    "leadDesigner": "",
+    "designer": "",
+    "discordDeveloper": "",
+    "botDeveloper": "",
+    "supportTeam": "",
     "partnershipTeam": "",
-    "graphicsTeam": "1529870065523232958",
-    "photographyTeam": "1529870065523232955",
-    "uniformTeam": "1529870065523232956",
-    "liveryTeam": "1529870065523232960",
-    "elsTeam": "1529870065523232957",
-    "customer": "1529870065514582052"
+    "graphicsTeam": "",
+    "photographyTeam": "",
+    "uniformTeam": "",
+    "liveryTeam": "",
+    "elsTeam": "",
+    "customer": ""
   },
   "permissions": {
     "executive": ["*"],
