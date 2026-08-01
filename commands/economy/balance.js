@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
-const database = require('../utils/database');
-const embedManager = require('../utils/embedManager');
-const config = require('../utils/configManager');
+const database = require('../../utils/database');
+const embedManager = require('../../utils/embedManager');
+const config = require('../../utils/configManager');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -18,7 +18,7 @@ module.exports = {
 
     // If checking another user, verify admin
     if (targetUser.id !== interaction.user.id) {
-      const permManager = require('../utils/permissionManager');
+      const permManager = require('../../utils/permissionManager');
       if (!permManager.isManagement(interaction.member)) {
         return interaction.reply({ 
           embeds: [embedManager.error('You do not have permission to view other users\' balances.')], 

@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
-const database = require('../utils/database');
-const embedManager = require('../utils/embedManager');
-const permissionManager = require('../utils/permissionManager');
+const database = require('../../utils/database');
+const embedManager = require('../../utils/embedManager');
+const permissionManager = require('../../utils/permissionManager');
 
 module.exports = {
   data: new SlashCommandBuilder()
